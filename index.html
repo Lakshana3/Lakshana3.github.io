@@ -151,7 +151,7 @@ footer h2{margin:0 0 6px}
             <tr><td>Resistive</td><td>Level 1</td><td class="n">18.5</td><td class="n">6.97</td><td class="n">58.4</td></tr>
             <tr><td>Resistive</td><td>BSIM3</td><td class="n">6.3</td><td class="n">73.3</td><td class="n">151</td></tr>
             <tr><td>Diode-connected</td><td>Level 1</td><td class="n">9.4</td><td class="n">19.2</td><td class="n">56.8</td></tr>
-            <tr><td>Diode-connected</td><td>BSIM3</td><td class="n">−2.0</td><td class="n">186.5</td><td class="n">147.9</td></tr>
+            <tr><td>Diode-connected</td><td>BSIM3</td><td class="n">−2.0</td><td class="n">185.8</td><td class="n">147.4</td></tr>
             <tr><td>Current mirror</td><td>Level 1</td><td class="n">28.2</td><td class="n">2.19</td><td class="n">≈56.6</td></tr>
             <tr><td>Current mirror</td><td>BSIM3</td><td class="n">16.3</td><td class="n">23.1</td><td class="n">≈150</td></tr>
           </tbody>
@@ -206,7 +206,7 @@ footer h2{margin:0 0 6px}
   <h2>Digital and physical design &amp; verification</h2>
   <div class="rows">
     <div class="row"><h3><a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator">Sparse CNN accelerator — M.E. final-year project</a></h3><span class="when">2025</span>
-      <p>Academic Radix-4 Booth MAC with an OpenLane2/SKY130 implementation. Functional issues identified in a later audit are being corrected; original PPA figures are historical and not sign-off results.</p></div>
+      <p>Academic Radix-4 Booth MAC with an OpenLane2/SKY130 implementation. A separate corrected RTL revision passed 65,536 signed multiplier tests and 18,592 accelerator output checks; original PPA figures are historical and not sign-off results.</p></div>
     <div class="row"><h3>FPGA implementation of a low-power CNN accelerator</h3><span class="when">2025 · Private</span>
       <p>Academic FPGA implementation using Vivado; functional corrections and verification pending; private repository.</p></div>
     <div class="row"><h3><a href="https://github.com/Lakshana3/Advanced-Physical-Design-using-OpenLANE-Sky130">Physical design with OpenLANE</a></h3><span class="when">VSD workshop</span>
@@ -287,7 +287,7 @@ footer h2{margin:0 0 6px}
 {
 const D={
   l1:{gbw:57e6,c:[{n:"Current mirror",db:28.2,f:2.19e6,k:"--co"},{n:"Resistive",db:18.5,f:6.97e6,k:"--mg"},{n:"Diode-connected",db:9.4,f:19.2e6,k:"--tl"}]},
-  bs:{gbw:150e6,c:[{n:"Current mirror",db:16.3,f:23.1e6,k:"--co"},{n:"Resistive",db:6.3,f:73.3e6,k:"--mg"},{n:"Diode-connected",db:-2.0,f:186.5e6,k:"--tl"}]}
+  bs:{gbw:150e6,c:[{n:"Current mirror",db:16.3,f:23.1e6,k:"--co"},{n:"Resistive",db:6.3,f:73.3e6,k:"--mg"},{n:"Diode-connected",db:-2.0,f:185.772e6,k:"--tl"}]}
 };
 const s=document.getElementById("bode");
 let mode="l1";

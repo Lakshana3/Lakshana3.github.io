@@ -93,13 +93,13 @@ footer h2{margin:0 0 6px}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><b>Lakshana Ramalingam</b><a href="#analog">Analog work</a><a href="#digital">Digital and physical design &amp; verification</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><b>Lakshana Ramalingam</b><a href="#analog">Analog work</a><a href="#verification">Digital verification</a><a href="#digital">RTL &amp; FPGA</a><a href="#physical">Physical design</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1>VLSI design and verification candidate</h1>
-      <p class="lede">M.E. in VLSI Design (2025). I use hand analysis and LTspice to study transistor-level circuits with Level 1 and TSMC 180 nm BSIM3 models. My M.E. projects included RTL design, UVM verification of APB, FIFO and UART, and ASIC implementation. I am developing open-source SKY130 analog design and layout skills.</p>
+      <h1>VLSI Design &amp; Verification Engineer — Entry Level</h1>
+      <p class="lede">M.E. VLSI Design (2025) · Chennai, India. Academic RTL design, SystemVerilog/UVM verification and SKY130 ASIC implementation, complemented by ongoing analog IC design training. I combine transistor-level hand analysis with SPICE simulation and am developing mixed-signal verification and analog layout skills.</p>
       <div class="links">
         <a class="btn pri" href="https://github.com/Lakshana3">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/rlakshana">LinkedIn</a>
@@ -110,7 +110,7 @@ footer h2{margin:0 0 6px}
       <div><span class="fnum">6.965 / 6.966</span><small>MHz, hand-calculated vs LTspice f−3dB, resistive-load CS amplifier</small></div>
       <div><span class="fnum">28.2 dB</span><small>highest gain of the three loads, PMOS current mirror, Level 1</small></div>
       <div><span class="fnum">≈150 MHz</span><small>Approximate gain–bandwidth product at the selected BSIM3 design points</small></div>
-      <div><span class="fnum">RTL → GDSII</span><small>M.E. final-year sparse CNN accelerator project (SKY130)</small></div>
+      <div><span class="fnum">RTL → GDSII</span><small>M.E. single-block ASIC flow; full 16-engine RTL synthesis verified</small></div>
     </div>
   </div>
 
@@ -123,7 +123,7 @@ footer h2{margin:0 0 6px}
       </div>
     </div>
     <div class="fig"><svg id="bode" role="img" aria-label="Gain versus frequency for resistive, diode-connected and current-mirror loads"></svg></div>
-    <p class="cap">Single-pole curves drawn from each design's low-frequency gain and −3 dB frequency in the LTspice AC analysis; dots mark f−3dB. The dashed line indicates the approximate gain–bandwidth product, about <span id="gbwv">57 MHz</span>, at the selected design points. These illustrative single-pole fits use earlier report values; the original coursework and logs are currently private and the latest figures still need reconciliation.</p>
+    <p class="cap">Illustrative single-pole fits using selected LTspice AC measurements; dots mark f−3dB. The dashed line indicates the approximate gain–bandwidth product, about <span id="gbwv">57 MHz</span>. Level 1 gain and bandwidth were independently cross-checked in ngspice on 19 December 2026; BSIM3 values are from LTspice measurement logs.</p>
   </div>
 </div></header>
 
@@ -134,14 +134,15 @@ footer h2{margin:0 0 6px}
       <div>
         <span class="tag">LTspice</span><span class="tag">Level 1</span><span class="tag">TSMC 180 nm BSIM3</span>
         <h3 style="margin-top:12px">Common-source amplifier load study</h3>
-        <div class="meta">Analog and Mixed-Signal Design course (M. Srivastava), 2026 · Private coursework · earlier report values, pending latest-report verification</div>
+        <div class="meta">Analog and Mixed-Signal Design course (M. Srivastava), 2026 · LTspice and ngspice</div>
         <ul class="pts">
           <li>Designed resistive, PMOS diode-connected and PMOS current-mirror loads around one fixed NMOS driver and 0.5 pF load, to compare the effect of load topology within each model.</li>
           <li>For a dominant output pole, GBW ≈ gm1/(2π·Ctotal): approximately 57 MHz in Level 1 and 150 MHz in BSIM3 at earlier selected design points. Bias and capacitance changes may alter this product.</li>
           <li>Found the specified 200 kΩ load pushed the driver out of saturation and re-derived it as 53.76 kΩ for Vout = VDD/2.</li>
           <li>Predicted the diode-load sizing in closed form (W2 = 0.777 µm); an independent sweep found 0.778 µm.</li>
           <li>Earlier BSIM3 sweep showed a resistive-load gain peak near R1 ≈ 7 kΩ. Model, supply and bias conditions differ, so the comparison does not isolate short-channel effects.</li>
-          <li>Investigated THD sensitivity to solver tolerances. Earlier diode-load figures were 0.12–0.21% at 20 mVpp; convergence and measurement settings require verification.</li>
+          <li>Investigated THD sensitivity to solver tolerances and measurement settings; earlier diode-load values were 0.12–0.21% at 20 mVpp.</li>
+          <li>Cross-checked all three Level 1 AC responses in ngspice: 18.46, 9.40 and 28.24 dB; cutoffs 6.964, 19.234 and 2.192 MHz, respectively.</li>
         </ul>
       </div>
       <div class="scroll">
@@ -156,7 +157,7 @@ footer h2{margin:0 0 6px}
             <tr><td>Current mirror</td><td>BSIM3</td><td class="n">16.3</td><td class="n">23.1</td><td class="n">≈150</td></tr>
           </tbody>
         </table>
-        <p class="cap">Level 1 at 3.0 V, BSIM3 at 1.8 V; typical corner, 27 °C. GBW = |Av| × f−3dB (linear gain times bandwidth, not necessarily unity-gain frequency). Earlier report values; not yet reconciled against latest revisions.</p>
+        <p class="cap">Level 1 at 3.0 V, BSIM3 at 1.8 V; typical corner, 27 °C. GBW = |Av| × f−3dB (linear gain times bandwidth, not necessarily unity-gain frequency). Selected LTspice log values; Level 1 independently cross-checked. BSIM3 cross-tool, GF180, PVT and mismatch checks are future work.</p>
       </div>
     </article>
 
@@ -174,7 +175,7 @@ footer h2{margin:0 0 6px}
     <article class="panel card">
       <span class="tag">LTspice</span><span class="tag">Level 1 vs BSIM3</span>
       <h3 style="margin-top:12px">MOSFET characterisation over temperature</h3>
-      <div class="meta">2026 · Private coursework report</div>
+      <div class="meta">2026 · Analog and Mixed-Signal Design coursework</div>
       <ul class="pts">
         <li>Extracted Id, gm, ro and body effect for NMOS and PMOS from −40 °C to 125 °C in Level 1 and TSMC 180 nm BSIM3.</li>
         <li>Compared threshold shift and mobility loss with temperature, and where Level 1 stops tracking short-channel behaviour.</li>
@@ -196,43 +197,58 @@ footer h2{margin:0 0 6px}
       <h3 style="margin-top:12px">CMOS inverter analysis</h3>
       <div class="meta">2026</div>
       <ul class="pts">
-        <li>Coursework topic: voltage transfer curve, noise margins NMH and NML, and switching threshold VM; supporting evidence pending.</li>
+        <li>Coursework study of voltage transfer characteristics, switching threshold and high/low noise margins using unity-slope points. GF180 and layout work are ongoing.</li>
       </ul>
     </article>
   </div>
 </div></section>
 
-<section class="band" id="digital"><div class="wrap">
-  <h2>Digital and physical design &amp; verification</h2>
+<section class="band" id="verification"><div class="wrap">
+  <h2>Digital design verification</h2>
+  <p class="cap" style="margin:0 0 16px">19 Dec 2026 UVM regressions: Verilator 5.055, Accellera UVM 2020.3.1, seed 42. All three passed with zero UVM errors/fatals and 100% of defined functional covergroups (not code coverage or exhaustive proof).</p>
   <div class="rows">
-    <div class="row"><h3><a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator">Sparse CNN accelerator — M.E. final-year project</a></h3><span class="when">2025</span>
-      <p>Academic Radix-4 Booth MAC with an OpenLane2/SKY130 implementation. A separate corrected RTL revision passed 65,536 signed multiplier tests and 18,592 accelerator output checks; original PPA figures are historical and not sign-off results.</p></div>
-    <div class="row"><h3>FPGA implementation of a low-power CNN accelerator</h3><span class="when">2025 · Private</span>
-      <p>Academic FPGA implementation using Vivado; separate corrected RTL reference passed 33,024 block checks. Vivado reimplementation pending; private repository.</p></div>
-    <div class="row"><h3><a href="https://github.com/Lakshana3/Advanced-Physical-Design-using-OpenLANE-Sky130">Physical design with OpenLANE</a></h3><span class="when">VSD workshop</span>
-      <p>Custom inverter cell from Magic layout to LEF, integrated into an RTL-to-GDSII flow: floorplan, placement, CTS and routing.</p></div>
+    <div class="row"><h3>APB4 protocol verification in UVM</h3><span class="when">M.E. coursework · Mar 2024</span>
+      <p>SystemVerilog class-based UVM environment for an eight-register APB4 peripheral, with sequences, driver, monitor, reference-memory scoreboard, coverage and protocol assertions. Directed and randomized read/write, byte strobes, wait states and invalid addresses. December 2026 regression of the later implementation: <strong>318 transactions</strong>, zero UVM errors/fatals; separate RTL test checked reset during a stalled write.</p></div>
+    <div class="row"><h3>Synchronous FIFO design and UVM verification</h3><span class="when">M.E. coursework · Jun 2024</span>
+      <p>Parameterized single-clock FIFO with count-based flags and wraparound pointers. Queue scoreboard checks ordering, occupancy, overflow/underflow and simultaneous read/write at boundaries. December 2026: <strong>1,034 UVM scoreboard checks</strong>; separate RTL corner regression passed 25,205 operations across five width/depth configurations.</p></div>
+    <div class="row"><h3>UART transmitter and receiver verification in UVM</h3><span class="when">M.E. coursework</span>
+      <p>Independent 8-N-1 TX/RX stimulus and pin-level monitoring; checks bit timing, byte decoding, framing errors and recovery. December 2026: <strong>310 TX frames, 304 valid RX frames and one framing-error test</strong>; separate RTL corner regression passed 768 contiguous RX frames at three clocks-per-bit settings. RX input is synchronously sampled; CDC and baud mismatch are outside scope.</p></div>
+    <div class="row"><h3><a href="https://github.com/UART-Rockers/UART-Design-and-Verification">UART Rockers group learning project</a></h3><span class="when">Group work</span>
+      <p>Separate collaborative learning project on UART design and verification. Not the original M.E. UART project.</p></div>
+  </div>
+</div></section>
+
+<section class="band zone" id="digital"><div class="wrap">
+  <h2>RTL, ASIC &amp; FPGA design</h2>
+  <div class="rows">
+    <div class="row"><h3><a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator">Sparse CNN accelerator — M.E. final-year project</a></h3><span class="when">Mar–Jul 2025</span>
+      <p>Sparsity-aware Radix-4 Booth MAC and 16-engine, 128-block architecture. December 2026 RTL revision passed <strong>65,536 signed multiplier tests and 18,592 full-array output checks</strong>, covering all masks, reset, valid alignment and overflow. Original physical implementation was single-block; corrected full-array physical sign-off is pending.</p></div>
+    <div class="row"><h3>FPGA implementation of a low-power CNN accelerator</h3><span class="when">Mar–May 2025</span>
+      <p>Academic Vivado implementation exploring speed and area trade-offs. A later RTL reference passed <strong>33,024 block checks</strong> across all mask values, per-engine input variations and signed overflow. Updated Vivado timing, utilization and power measurements are pending.</p></div>
+    <div class="row"><h3>Pipelined Radix-4 Booth multiplier</h3><span class="when">Nov 2024</span>
+      <p>Verilog multiplier with staged partial-product generation and accumulation; simulated in eSim for the Circuit Design and Simulation Hackathon 2024.</p></div>
     <div class="row"><h3><a href="https://github.com/Lakshana3/RTL-Design-using-Verilog-with-SKY130-Technology">RTL design in Verilog on SKY130</a></h3><span class="when">VSD workshop</span>
       <p>Yosys synthesis, gate-level simulation and logic optimisation labs.</p></div>
+    <div class="row"><h3><a href="https://github.com/Lakshana3/RISC-V-MYTH-Workshop-Portfolio">RISC-V MYTH workshop</a></h3><span class="when">2020</span>
+      <p>Completed TL-Verilog calculator and RISC-V core workshop assignments, with original Makerchip diagrams and waveforms.</p></div>
+    <div class="row"><h3>8-bit computer using discrete ICs</h3><span class="when">Feb 2017</span>
+      <p>Built an 8-bit computer with clock, registers, ALU, program counter, RAM and control circuitry.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="physical"><div class="wrap">
+  <h2>Physical design &amp; implementation</h2>
+  <div class="rows">
+    <div class="row"><h3><a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator/tree/main/corrected">Full-array CNN accelerator synthesis</a></h3><span class="when">Dec 2026</span>
+      <p>16 engines × 8 blocks, 1,024 Booth multipliers. Yosys full-array generic synthesis and structural checks passed with <strong>797,168 generic logic cells</strong> (not SKY130 mapped area). Full placement/routing, timing, power, DRC and LVS remain pending.</p></div>
+    <div class="row"><h3><a href="https://github.com/Lakshana3/Advanced-Physical-Design-using-OpenLANE-Sky130">Physical design with OpenLANE</a></h3><span class="when">VSD workshop</span>
+      <p>Custom inverter cell from Magic layout to LEF, integrated into an RTL-to-GDSII flow: floorplan, placement, CTS and routing.</p></div>
     <div class="row"><h3><a href="https://github.com/Lakshana3/tcl-scripting-vlsi-automation">TCL for VLSI automation</a></h3><span class="when">VSD workshop</span>
       <p>TCL scripts that turn a design CSV into Yosys and OpenTimer inputs.</p></div>
     <div class="row"><h3><a href="https://github.com/Lakshana3/Semiconductor_Packaging">Semiconductor packaging</a></h3><span class="when">VSD-IAT workshop, 2025</span>
       <p>ANSYS Icepak thermal simulation of a flip-chip BGA package.</p></div>
-    <div class="row"><h3>APB protocol verification in UVM</h3><span class="when">2024</span>
-      <p>Previously completed college project. RTL and UVM testbench passed a class-based Verilator UVM regression (318 transactions, zero UVM errors/fatals, seed 42). Evidence is private.</p></div>
-    <div class="row"><h3>FIFO design and verification in UVM</h3><span class="when">2024</span>
-      <p>M.E. project: synchronous FIFO RTL and UVM testbench; class-based Verilator UVM regression passed (1,034 scoreboard checks, zero UVM errors/fatals, seed 42). Private repository.</p></div>
-    <div class="row"><h3>UART design and verification in UVM</h3><span class="when">M.E. project</span>
-      <p>M.E. project: separate 8-N-1 UART TX/RX RTL and UVM testbench; class-based Verilator UVM regression passed (310 TX, 304 RX, one framing-error test, zero UVM errors/fatals, seed 42). Private repository.</p></div>
-    <div class="row"><h3><a href="https://github.com/UART-Rockers/UART-Design-and-Verification">UART Rockers group learning project</a></h3><span class="when">Group work</span>
-      <p>Separate collaborative learning project on UART design and verification. Not the original M.E. UART project.</p></div>
-    <div class="row"><h3>Pipelined Radix-4 Booth multiplier</h3><span class="when">2024</span>
-      <p>Booth multiplier in Verilog, simulated in eSim.</p></div>
-    <div class="row"><h3><a href="https://github.com/Lakshana3/RISC-V-MYTH-Workshop-Portfolio">RISC-V MYTH workshop</a></h3><span class="when">2020</span>
-      <p>Completed TL-Verilog calculator and RISC-V core workshop assignments, with original Makerchip diagrams and waveforms.</p></div>
   </div>
 </div></section>
-
-
 
 <section class="band" id="experience"><div class="wrap">
   <div class="cols3">
@@ -240,7 +256,8 @@ footer h2{margin:0 0 6px}
       <h2>Experience</h2>
       <div class="rows">
         <div class="row"><h3>IP Design Specialist Intern, VSD</h3><span class="when">2021</span><p>Specified a direct-conversion wideband RF transceiver as an IP design exercise. Remote.</p></div>
-        <div class="row"><h3>Product Engineer, Pluto Education</h3><span class="when">2018–2020</span><p>Wrote three Udemy courses on embedded systems and IoT with over 3,200 enrolments, including Introduction to MicroPython using the Pyboard. Managed 8 interns.</p></div>
+        <div class="row"><h3>Product Engineer, Pluto Education</h3><span class="when">2018–2020</span><p>Wrote three Udemy courses on embedded systems and IoT with over 3,200 enrolments, including Introduction to MicroPython using the Pyboard. Mentored 8 interns and assisted with recruitment.</p></div>
+        <div class="row"><h3>Embedded Systems Intern, Pluto Education</h3><span class="when">2017–2018</span><p>Prototyped IoT heart-rate monitoring, announcement and gardening systems with Raspberry Pi, Arduino and ESP8266.</p></div>
       </div>
     </div>
     <div>
@@ -267,7 +284,8 @@ footer h2{margin:0 0 6px}
     <dt>Analog</dt><dd>Small-signal analysis, single-stage amplifiers (CS, CD, CG), current mirrors, bandgap references, MOSFET characterisation, gain–bandwidth and swing trade-offs</dd>
     <dt>Simulation and models</dt><dd>LTspice, ngspice, SPICE netlists, DC / AC / transient / THD, Level 1, TSMC 180 nm BSIM3, SkyWater SKY130</dd>
     <dt>Layout and verification</dt><dd>Workshop exposure: Magic, OpenLane2, Yosys, OpenTimer; learning Netgen LVS and analog layout</dd>
-    <dt>Digital</dt><dd>Verilog, SystemVerilog, UVM, TL-Verilog, Xilinx Vivado</dd>
+    <dt>Digital design</dt><dd>Verilog, SystemVerilog, TL-Verilog, FSMs, pipelining, arithmetic datapaths, Xilinx Vivado</dd>
+    <dt>Verification</dt><dd>UVM sequences, drivers, monitors, scoreboards, constrained-random stimulus, functional coverage, SVA basics, APB, FIFO, UART, Verilator, Icarus Verilog</dd>
     <dt>Scripting</dt><dd>Python, TCL, C/C++, Linux, Git</dd>
   </dl>
 </div></section>

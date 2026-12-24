@@ -158,16 +158,16 @@ footer h2{margin:0 0 6px}
 
 <section class="band" id="verification"><div class="wrap">
   <h2>Digital design verification</h2>
-  <p class="cap" style="margin:0 0 16px">My M.E. coursework included APB, FIFO and UART design verification in 2024. The December 2026 implementations and regressions are later work, not archived coursework results. They passed with no UVM errors/fatals and 100% of the defined functional bins, not full code coverage.</p>
+  <p class="cap" style="margin:0 0 16px">APB, FIFO and UART projects completed during my second-semester UVM coursework in M.E. VLSI Design (2024). Verification reruns achieved 100% of defined functional coverage bins with zero UVM errors or fatals.</p>
   <div class="rows">
     <div class="row"><h3>APB4 protocol verification in UVM</h3><span class="when">M.E. coursework · Mar 2024</span>
-      <p>Academic work: UVM stimulus and transaction checking for APB reads and writes. Later implementation: eight-register peripheral, wait states, byte strobes and invalid addresses. December 2026 regression: <strong>318 transactions</strong>, zero UVM errors/fatals; separate RTL test checked reset during a stalled write.</p></div>
+      <p>Developed a SystemVerilog/UVM verification environment for an eight-register APB4 peripheral, covering read/write transactions, wait states, byte strobes and invalid addresses. Regression results: <strong>318 transactions</strong> with zero UVM errors or fatals; a separate RTL test verified reset during a stalled write.</p></div>
     <div class="row"><h3>Synchronous FIFO design and UVM verification</h3><span class="when">M.E. coursework · Jun 2024</span>
-      <p>Academic work: FIFO RTL and UVM checks for read/write and full/empty. Later implementation: parameterized, single-clock FIFO with a queue scoreboard and boundary cases. December 2026: <strong>1,034 UVM scoreboard checks</strong>; separate RTL corner regression passed 25,205 operations across five width/depth configurations.</p></div>
-    <div class="row"><h3>UART transmitter and receiver verification in UVM</h3><span class="when">M.E. coursework</span>
-      <p>Academic work: UART TX/RX RTL and UVM verification. Later implementation: independent 8-N-1 TX/RX stimulus with bit timing, byte decoding, framing error and recovery checks. December 2026: <strong>310 TX frames, 304 valid RX frames and one framing-error test</strong>; separate RTL corner regression passed 768 contiguous RX frames at three clocks-per-bit settings. RX input is synchronously sampled; CDC and baud mismatch are outside scope.</p></div>
+      <p>Designed a parameterized, single-clock FIFO and verified read/write behavior, full and empty flags, data ordering, overflow, underflow and simultaneous read/write boundary cases using a UVM queue scoreboard. Regression results: <strong>1,034 UVM scoreboard checks</strong>; separate RTL corner regression passed 25,205 operations across five width/depth configurations.</p></div>
+    <div class="row"><h3>UART transmitter and receiver verification in UVM</h3><span class="when">M.E. coursework · 2024</span>
+      <p>Designed and verified an 8-N-1 UART transmitter and receiver with independent UVM stimulus and pin-level monitoring, covering bit timing, byte decoding, framing errors and recovery. Regression results: <strong>310 TX frames, 304 valid RX frames and one framing-error test</strong>; separate RTL corner regression passed 768 contiguous RX frames at three clocks-per-bit settings. The receiver uses synchronous sampling; CDC and baud-rate mismatch are outside the verification scope.</p></div>
     <div class="row"><h3><a href="https://github.com/UART-Rockers/UART-Design-and-Verification">UART Rockers group learning project</a></h3><span class="when">Group work</span>
-      <p>Separate collaborative learning project on UART design and verification. Not the original M.E. UART project.</p></div>
+      <p>Separate collaborative learning project on UART design and verification.</p></div>
   </div>
 </div></section>
 

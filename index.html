@@ -93,27 +93,28 @@ footer h2{margin:0 0 6px}
         <div class="meta">Analog and Mixed-Signal Design course (M. Srivastava), 2026 · LTspice</div>
         <ul class="pts">
           <li>Compared three NMOS common-source stages with resistive, diode-connected PMOS and PMOS current-mirror loads and a 0.5 pF load capacitor.</li>
-          <li>For a dominant output pole, GBW ≈ gm1/(2π·Ctotal): approximately 57 MHz in Level 1 and 150 MHz in BSIM3 at earlier selected design points. Bias and capacitance changes may alter this product.</li>
-          <li>Found the specified 200 kΩ load pushed the driver out of saturation and re-derived it as 53.7634 kΩ for a 1.500 V DC output. The refined cutoff calculation was 6.965 MHz versus 6.966 MHz in simulation.</li>
-          <li>Predicted the diode-load sizing in closed form (W2 = 0.777 µm); an independent sweep found 0.778 µm.</li>
+          <li>For a dominant output pole, GBW ≈ gm1/(2π·Ctotal): approximately 57–58 MHz in Level 1 and 147–151 MHz in BSIM3 at the selected design points. Bias and capacitance changes may alter this product.</li>
+          <li>Found the specified 200 kΩ load pushed the driver out of saturation and re-derived it as 53.7634 kΩ for a 1.500 V DC output. At the refined original design point, the cutoff calculation was 6.965 MHz versus 6.966 MHz in simulation; the updated log uses R1 = 54 kΩ.</li>
+          <li>Predicted the diode-load sizing in closed form (W2 = 0.777 µm); an independent sweep found 0.778 µm. The updated log uses 0.780 µm.</li>
+          <li>For the current-mirror load, the Level 1 design used W2 = 9.09 µm and Iref = 26.1 µA. The selected BSIM3 design point uses W2 = 3.960 µm and Iref = 184.7 µA.</li>
           <li>Earlier BSIM3 sweep showed a resistive-load gain peak near R1 ≈ 7 kΩ. Model, supply and bias conditions differ, so the comparison does not isolate short-channel effects.</li>
           <li>Investigated THD sensitivity to solver tolerances and measurement settings; earlier diode-load values were 0.12–0.21% at 20 mVpp.</li>
-          <li>Follow-up work (19 Dec 2026): selected Level 1 AC responses were cross-checked in ngspice. BSIM3, THD and PVT cross-checks remain pending.</li>
+          <li>Follow-up work (19 Dec 2026): selected earlier Level 1 AC design points were cross-checked in ngspice. BSIM3, THD and PVT cross-checks remain pending.</li>
         </ul>
       </div>
       <div class="scroll">
         <table>
           <thead><tr><th>Load</th><th>Model</th><th class="n">Gain, dB</th><th class="n">f−3dB, MHz</th><th class="n">GBW, MHz</th></tr></thead>
           <tbody>
-            <tr><td>Resistive</td><td>Level 1</td><td class="n">18.5</td><td class="n">6.97</td><td class="n">58.4</td></tr>
-            <tr><td>Resistive</td><td>BSIM3</td><td class="n">6.3</td><td class="n">73.3</td><td class="n">151</td></tr>
-            <tr><td>Diode-connected</td><td>Level 1</td><td class="n">9.4</td><td class="n">19.2</td><td class="n">56.8</td></tr>
-            <tr><td>Diode-connected</td><td>BSIM3</td><td class="n">−2.0</td><td class="n">185.8</td><td class="n">147.4</td></tr>
-            <tr><td>Current mirror</td><td>Level 1</td><td class="n">28.2</td><td class="n">2.19</td><td class="n">≈56.6</td></tr>
-            <tr><td>Current mirror</td><td>BSIM3</td><td class="n">16.3</td><td class="n">23.1</td><td class="n">≈150</td></tr>
+            <tr><td>Resistive</td><td>Level 1</td><td class="n">18.49</td><td class="n">6.941</td><td class="n">58.33</td></tr>
+            <tr><td>Resistive</td><td>BSIM3</td><td class="n">6.22</td><td class="n">73.825</td><td class="n">151.00</td></tr>
+            <tr><td>Diode-connected</td><td>Level 1</td><td class="n">9.39</td><td class="n">19.258</td><td class="n">56.77</td></tr>
+            <tr><td>Diode-connected</td><td>BSIM3</td><td class="n">−1.98</td><td class="n">185.061</td><td class="n">147.39</td></tr>
+            <tr><td>Current mirror</td><td>Level 1</td><td class="n">28.24</td><td class="n">2.200</td><td class="n">56.84</td></tr>
+            <tr><td>Current mirror</td><td>BSIM3</td><td class="n">19.26</td><td class="n">16.112</td><td class="n">148.04</td></tr>
           </tbody>
         </table>
-        <p class="cap">Level 1 at 3.0 V, BSIM3 at 1.8 V; typical corner, 27 °C. GBW = |Av| × f−3dB (linear gain times bandwidth, not necessarily unity-gain frequency). Selected LTspice log values; The Level 1 points were cross-checked on 19 Dec 2026. Model, supply and bias differences prevent isolating the effect of model alone. BSIM3 cross-tool, GF180, PVT and mismatch checks are future work.</p>
+        <p class="cap">Level 1 at 3.0 V, BSIM3 at 1.8 V; typical corner, 27 °C. GBW = |Av| × f−3dB (linear gain times bandwidth, not necessarily unity-gain frequency). Values from the updated LTspice logs (August–September 2026 runs), with gain measured at 1 kHz. Earlier Level 1 design points were cross-checked on 19 Dec 2026. Model, supply and bias differences prevent isolating the effect of model alone. BSIM3 cross-tool, GF180, PVT and mismatch checks are future work.</p>
       </div>
     </article>
 

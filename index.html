@@ -67,27 +67,54 @@ footer h2{margin:0 0 6px}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><b>Lakshana Ramalingam</b><a href="#analog">Analog work</a><a href="#verification">Digital verification</a><a href="#digital">RTL &amp; FPGA</a><a href="#physical">Physical design</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#resumes">Resumes</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><b>Lakshana Ramalingam</b><a href="#featured">Featured projects</a><a href="#analog">Analog work</a><a href="#verification">Digital verification</a><a href="#digital">RTL &amp; FPGA</a><a href="#physical">Physical design</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#resumes">Resumes</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1>Analog IC design focus | VLSI design &amp; verification</h1>
-      <p class="lede">M.E. VLSI Design (2025) · Chennai, India. My main interest is analog IC design, particularly transistor-level calculations and LTspice simulations. My academic work also includes RTL, FPGA, ASIC implementation and SystemVerilog/UVM verification. I am open to entry-level analog, mixed-signal, digital design, verification and physical design roles.</p>
+      <h1>Analog IC design | RTL &amp; verification</h1>
+      <p class="lede">M.E. VLSI Design (2025) · Chennai, India. I focus on transistor-level analog design, using hand calculations and LTspice simulations. I also have academic experience in FPGA implementation, RTL design, ASIC physical design and SystemVerilog/UVM verification. Open to entry-level VLSI roles.</p>
       <div class="links">
         <a class="btn pri" href="https://github.com/Lakshana3">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/rlakshana">LinkedIn</a>
         <a class="btn" href="Lakshana_Ramalingam_Public_VLSI_CV.pdf" download>Download General CV (PDF)</a>
+        <a class="btn" href="#resumes">Role-specific résumés</a>
       </div>
     </div>
   </div>
 
 </div></header>
 
+<section class="band" id="featured"><div class="wrap">
+  <h2>Featured projects</h2>
+  <div class="grid2">
+    <article class="panel card">
+      <h3><a href="#amplifier-study">Common-source amplifier design</a></h3>
+      <p>Compared three load topologies using hand calculations and LTspice. The refined Level 1 resistive-load design gave a calculated cutoff of 6.965 MHz versus 6.966 MHz in simulation.</p>
+      <a href="https://github.com/Lakshana3/AMS-Design-Learning">Reports and simulation logs</a>
+    </article>
+    <article class="panel card">
+      <h3><a href="#fpga-accelerator">FPGA CNN accelerator</a></h3>
+      <p>Implemented all 16 engines at 100 MHz internal OOC timing on Zynq-7020. The heap revision reduced synthesis LUTs by 19.04% versus the over-capacity baseline; board testing is pending.</p>
+      <a href="https://github.com/Lakshana3/optimized_fpga_v_low_power_cnn_accelerator">RTL and Vivado results</a>
+    </article>
+    <article class="panel card">
+      <h3><a href="#verification">APB, FIFO and UART verification</a></h3>
+      <p>SystemVerilog/UVM regressions reached 100% of defined functional coverage bins with zero UVM errors or fatals. RTL code coverage is documented separately for each tested configuration.</p>
+      <a href="https://github.com/Lakshana3/APB-UVM-Verification">APB</a> · <a href="https://github.com/Lakshana3/FIFO-Design-and-UVM-Verification">FIFO</a> · <a href="https://github.com/Lakshana3/UART-Design-and-UVM-Verification">UART</a>
+    </article>
+    <article class="panel card">
+      <h3><a href="#asic-cnn">Sparse CNN ASIC implementation</a></h3>
+      <p>Representative single-block SKY130 RTL-to-GDSII implementation in OpenLane2. Original saved results and outstanding antenna/electrical violations are documented; full-array signoff is pending.</p>
+      <a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator">RTL and OpenLane notes</a>
+    </article>
+  </div>
+</div></section>
+
 <section class="band zone" id="analog"><div class="wrap">
   <h2>Analog design work</h2>
   <div class="grid2">
-    <article class="panel card feature">
+    <article class="panel card feature" id="amplifier-study">
       <div>
         <h3 >Common-source amplifier load study</h3>
         <div class="meta">Analog and Mixed-Signal Design course (M. Srivastava), 2026 · LTspice · <a href="https://github.com/Lakshana3/AMS-Design-Learning">Repository</a></div>
@@ -174,9 +201,9 @@ footer h2{margin:0 0 6px}
 <section class="band zone" id="digital"><div class="wrap">
   <h2>RTL, ASIC &amp; FPGA design</h2>
   <div class="rows">
-    <div class="row"><h3><a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator">Sparse CNN accelerator — M.E. final-year project</a></h3><span class="when">Mar–Jul 2025</span>
+    <div class="row" id="asic-cnn"><h3><a href="https://github.com/Lakshana3/Sparse-CNN-Accelerator">Sparse CNN accelerator — M.E. final-year project</a></h3><span class="when">Mar–Jul 2025</span>
       <p>Designed sparsity-aware Radix-4 Booth MAC RTL with a 16-engine, 128-block architecture and testbench. Implemented a representative single block in OpenLane2/SKY130: reported die area 75,321.5 µm², estimated total power 11.44 mW, 15 ns clock constraint and no detailed routing or Magic DRC errors. Antenna and electrical violations remained; this is not full-array signoff. A later December 2026 revision passed 65,536 signed multiplier tests and 18,592 block comparisons.</p></div>
-    <div class="row"><h3><a href="https://github.com/Lakshana3/optimized_fpga_v_low_power_cnn_accelerator">FPGA low-power CNN accelerator</a></h3><span class="when">2025 · Dec 2026 implementation</span>
+    <div class="row" id="fpga-accelerator"><h3><a href="https://github.com/Lakshana3/optimized_fpga_v_low_power_cnn_accelerator">FPGA low-power CNN accelerator</a></h3><span class="when">2025 · Dec 2026 implementation</span>
       <p>Designed a sparsity-aware CNN accelerator using shared Radix-4 Booth pre-encoding and pipelined MACs. A December 2026 FPGA revision retained four physical Booth lanes per block: <strong>16 engines, 128 blocks, 512 multiplier lanes</strong>. Both variants synthesized, placed and routed at 100 MHz out-of-context (OOC) on XC7Z020-CLG400-1 in Vivado 2024.2.</p>
       <div class="scroll" style="grid-column:1/-1"><table><thead><tr><th>Post-route metric</th><th class="n">Heap</th><th class="n">Heap-local</th></tr></thead><tbody>
         <tr><td>LUTs</td><td class="n">50,088 (94.15%)</td><td class="n">50,746 (95.39%)</td></tr>
